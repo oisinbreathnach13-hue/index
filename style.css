@@ -312,8 +312,8 @@ body {
 /* ── HERO ── */
 .hero {
   background: var(--bg-light);
-  /* XS: top pad = nav height + breathing room */
-  padding-top: 88px;
+  /* XS: top pad = nav height (80px) + breathing room matching padding-bottom */
+  padding-top: 136px;
   padding-bottom: 56px;
 }
 /* Hero container becomes a CSS grid that stacks on XS/SM */
@@ -387,6 +387,11 @@ body {
   flex-wrap: wrap;
   gap: 10px;
   align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+.hero-actions .btn {
+  width: 100%;
 }
 
 /* Hero image — hidden on XS/SM, shown on MD+ */
@@ -612,11 +617,30 @@ body {
   overflow: hidden;
   background: #b8a48a;
 }
-.gallery-item:nth-child(-n+3) { height: clamp(180px, 30vw, 380px); }
-.gallery-item:nth-child(n+4)  { height: clamp(160px, 25vw, 300px); }
-.gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.gallery-item { height: clamp(250px, 25vw, 300px); }
+.gallery-item img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
 .gallery-item .img-ph { background: #a89070; height: 100%; }
 .gallery-cta { display: flex; justify-content: center; }
+
+/* Last gallery photo is a wide group shot — on mobile let it set its own
+   height from its natural aspect ratio so it fills edge-to-edge with no
+   cropping and no letterbox gaps (desktop keeps the fixed grid-row height). */
+@media (max-width: 767px) {
+  .gallery-item:last-child { height: auto; }
+  .gallery-item:last-child img { height: auto; object-fit: initial; }
+}
+
+/* All remaining CTA buttons fill the width of their container on mobile
+   (hero and pricing-note buttons are handled separately above/below;
+   .btn-back is a plain text link, not a filled button, so it's excluded) */
+@media (max-width: 767px) {
+  .mobile-nav-cta .btn,
+  .gallery-cta .btn,
+  .visa-cta .btn,
+  .cta-actions .btn {
+    width: 100%;
+  }
+}
 
 /* ── CONTRIBUTION ── */
 .contribution {
@@ -685,7 +709,6 @@ body {
   grid-template-columns: 1fr;
   gap: 24px;
   align-items: stretch;
-  padding-top: 40px;
 }
 .pricing-card {
   background: rgba(255,255,255,.05);
@@ -702,20 +725,21 @@ body {
 .pricing-card.featured {
   border-color: rgba(209,0,89,.8);
   border-radius: 0 0 8px 8px;
-  margin-top: 40px;
 }
 .pricing-card.featured:hover { border-color: rgba(209,0,89,1); }
 
 .pricing-badge {
-  position: absolute;
-  bottom: 100%; left: -1px; right: -1px;
+  /* In-flow (not absolutely positioned above the card) so it sits flush
+     against the card's top edge with no gap, bleeding through the card's
+     own padding/border via negative margins. */
+  margin: calc(-1 * clamp(20px, 2.5vw, 32px)) calc(-1 * clamp(20px, 2.5vw, 32px)) 0;
   background: var(--pink);
   color: #fff;
   font-family: var(--mono);
   font-size: 15px;
   text-align: center;
   padding: 7px 12px;
-  border-radius: 4px 4px 0 0;
+  border-radius: 0;
 }
 .pricing-name {
   font-family: var(--serif);
@@ -787,7 +811,9 @@ body {
   line-height: 1.45;
 }
 .btn-outline-light {
-  align-self: flex-start;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
   background: transparent;
   border: 1px solid rgba(247,242,232,.4);
   color: var(--on-dark);
@@ -1151,6 +1177,8 @@ footer {
   }
   .hero-left { padding-top: 36px; }
   .hero-right { display: block; }
+  .hero-actions { justify-content: flex-start; width: auto; }
+  .hero-actions .btn { width: auto; }
 
   /* About model: extra bottom margin */
   .about-model-head { margin-bottom: clamp(44px, 5vw, 72px); }
@@ -1247,7 +1275,6 @@ footer {
 
   /* Pricing: 4-col */
   .pricing-cards { grid-template-columns: repeat(4, 1fr); gap: 24px; }
-  .pricing-card.featured { margin-top: 0; }
 }
 
 /* ── XL: 1200px — fixed-width container ── */
