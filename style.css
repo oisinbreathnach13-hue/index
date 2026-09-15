@@ -663,11 +663,14 @@ body {
   margin-bottom: 16px;
 }
 
-/* Usage cards — 1 col XS/SM, 3 col MD+ */
+/* Usage cards — 1 col XS, 2 col SM+ (max 2 per row) */
 .usage-cards {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
+}
+@media (min-width: 576px) {
+  .usage-cards { grid-template-columns: repeat(2, 1fr); }
 }
 .usage-card {
   background: rgba(255,255,255,.16);
@@ -1241,9 +1244,6 @@ footer {
   /* Override mobile nth-child heights (specificity 0-2-0 beats 0-1-0) */
   .gallery-item:nth-child(n) { height: 100%; }
   .gallery-wide { grid-column: span 2; }
-
-  /* Usage cards: 3-col */
-  .usage-cards { grid-template-columns: repeat(3, 1fr); }
 
   /* Visa rows: 3-col grid */
   .visa-row {
