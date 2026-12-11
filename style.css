@@ -1005,6 +1005,7 @@ footer {
   color: var(--text-rust);
   letter-spacing: 2px;
   text-transform: uppercase;
+  white-space: nowrap;
   margin-bottom: 6px;
 }
 .footer-email {
@@ -1016,7 +1017,8 @@ footer {
 }
 .footer-email:hover { text-decoration: underline; }
 
-.footer-social { display: flex; gap: 10px; align-items: center; }
+.footer-contact { display: flex; flex-direction: column; align-items: flex-start; }
+.footer-social { display: flex; gap: 10px; align-items: center; margin-top: 14px; }
 .social-icon {
   width: 36px; height: 36px;
   border: 1.5px solid var(--text-dark);
@@ -1110,7 +1112,13 @@ footer {
     gap: 0;
   }
   .footer-contact { margin-left: auto; }
-  .footer-social  { margin-left: 36px; }}
+  /* Newsletter and contact line up at the top, brand stays centred */
+  .footer-news, .footer-contact { align-self: flex-start; }
+  /* Social row sits under the email, centred on the newsletter input.
+     20px = the newsletter's extra stack above its input (subtext + gaps)
+     vs the contact column's, plus 1px for the 38px input / 36px icon
+     height difference. Assumes the subtext stays on one line. */
+  .footer-social { margin-top: 20px; }}
 
 /* ── LG: 992px ─────────────────────────── */
 @media (min-width: 992px) {
@@ -1520,15 +1528,15 @@ footer {
   height: 40px;
   padding: 0 22px;
   border-radius: 999px;
-  background: var(--pink);
-  color: #fff;
+  background: var(--btn-dk);
+  color: var(--on-dark);
   font-family: var(--sans);
   font-weight: 500;
   font-size: 15px;
   text-decoration: none;
-  transition: background .18s;
+  transition: background .18s, opacity .18s;
 }
-.wk-btn:hover { background: #b8004f; }
+.wk-btn:hover { opacity: .85; }
 
 /* ── Booking funnel ── */
 .funnel {
