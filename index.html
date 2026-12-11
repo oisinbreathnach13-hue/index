@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Project Trinity</title>
+  <meta name="description" content="Project Trinity — a regenerative sanctuary and community hub in Kumbalgama, Sri Lanka. Weekly breathwork, somatic workshops, land days and community gatherings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Spline+Sans+Mono:wght@400;500&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
@@ -14,8 +15,8 @@
 <!-- ══ MOBILE NAV OVERLAY ══ -->
 <div class="mobile-nav" id="mobileNav" aria-hidden="true" role="dialog" aria-label="Site menu">
   <ul class="mobile-nav-links">
-    <li><a href="#about">About project</a></li>
-    <li><a href="#contribution">Contribution</a></li>
+    <li><a href="#about">About the project</a></li>
+    <li><a href="#contribution">Contributions</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <div class="mobile-nav-cta">
@@ -31,8 +32,8 @@
     </a>
 
     <ul class="nav-links">
-      <li><a href="#about">About project</a></li>
-      <li><a href="#contribution">Contribution</a></li>
+      <li><a href="#about">About the project</a></li>
+      <li><a href="#contribution">Contributions</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
 
@@ -65,6 +66,214 @@
            onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
       <div class="img-ph" style="display:none">Hero image</div>
     </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     THIS WEEK — horizontal schedule rail
+     Content: data/content.js → weekLabel / weekNote / schedule
+══════════════════════════════════════════════════════════════ -->
+<section class="schedule" id="schedule">
+  <div class="container">
+
+    <div class="sched-head">
+      <div class="sched-head-text">
+        <span class="section-label">The schedule</span>
+        <h2 class="sched-week" id="weekLabel">This week</h2>
+        <p class="sched-week-note" id="weekNote"></p>
+      </div>
+      <div class="sched-head-actions">
+        <a href="#workshops" class="btn btn-ghost">Workshops &amp; breathwork</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Full-bleed rail: scrolls horizontally, one card per session -->
+  <div class="sched-rail-wrap">
+    <div class="sched-rail" id="scheduleList" role="list"
+         tabindex="0" aria-label="This week's sessions — scroll sideways for more">
+      <p class="sched-empty">Loading this week's sessions…</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <p class="sched-hint">
+      Near Weligama &amp; Ahangama · Walk-ins welcome at free sessions
+      <a href="#visitor-info" class="sched-hint-link">How to find us</a>
+    </p>
+  </div>
+</section>
+
+<!-- ══ UPCOMING ONE-OFF EVENTS ══ -->
+<section class="upcoming-block">
+  <div class="container">
+    <div class="upcoming-head">
+      <span class="section-label">Also coming up</span>
+      <h2 class="section-heading">One-off events &amp; deeper dives</h2>
+    </div>
+    <div class="upcoming-grid" id="upcomingGrid"></div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════════════════
+     WORKSHOPS & BREATHWORK — the flyer QR / WhatsApp link target
+══════════════════════════════════════════════════════════════ -->
+<section class="workshops" id="workshops">
+  <div class="container">
+
+    <div class="wk-head">
+      <span class="section-label">Workshops &amp; breathwork</span>
+      <h2 class="section-heading">The somatic trilogy</h2>
+      <p class="wk-head-desc">Three sessions built to be taken in order, each one standing on its own. Small groups, slow pace, nothing you have to perform.</p>
+    </div>
+
+    <div class="wk-grid" id="workshopGrid"></div>
+
+    <!-- What happens when you book -->
+    <div class="funnel">
+      <h3 class="funnel-h">What happens when you book</h3>
+      <ol class="funnel-steps">
+        <li class="funnel-step">
+          <span class="funnel-num">1</span>
+          <div>
+            <h4>Pick your session</h4>
+            <p>Choose a date from the schedule above.</p>
+          </div>
+        </li>
+        <li class="funnel-step">
+          <span class="funnel-num">2</span>
+          <div>
+            <h4>Pay your deposit</h4>
+            <p>Secure online payment. Deposit or full ticket, your choice.</p>
+          </div>
+        </li>
+        <li class="funnel-step">
+          <span class="funnel-num">3</span>
+          <div>
+            <h4>Tell us about you</h4>
+            <p>A short intake questionnaire so we know how to hold the space for you.</p>
+          </div>
+        </li>
+        <li class="funnel-step">
+          <span class="funnel-num">4</span>
+          <div>
+            <h4>Get your confirmation</h4>
+            <p>An email with the details, the location pin, and the liability &amp; waiver form to sign.</p>
+          </div>
+        </li>
+      </ol>
+      <div class="funnel-cta">
+        <a class="btn btn-pink" data-link="book" href="#contact">Book a session</a>
+        <a class="btn btn-ghost" data-link="whatsapp" href="#" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </div>
+    </div>
+
+    <!-- ── Facilitators ── -->
+    <!-- REVIEW: these bios were drafted from the call notes. Oisín and Lea
+         should rewrite them in their own words before launch. -->
+    <div class="bios">
+      <div class="bios-head">
+        <span class="section-label">Who holds the space</span>
+        <h2 class="section-heading">The two of us</h2>
+      </div>
+      <div class="bios-grid">
+        <article class="bio-card">
+          <h3 class="bio-name">Oisín</h3>
+          <p class="bio-role">Breathwork · nervous system regulation · land stewardship</p>
+          <p class="bio-text">Oisín runs the weekly breathwork evenings and the land and build work at Trinity. Their focus is on nervous system regulation — pacing a session so the body has time to catch up with it — and on regenerative systems: compost, water, soil, and turning waste into something the land can use.</p>
+        </article>
+        <article class="bio-card">
+          <h3 class="bio-name">Lea</h3>
+          <p class="bio-role">Somatic safety · consent · emotional self-trust</p>
+          <p class="bio-text">Lea co-creates the somatic trilogy, working with consent as something felt rather than agreed to, and with the inner conditions that make emotional safety possible. Their sessions move slowly and leave room to opt out of anything at any point.</p>
+        </article>
+      </div>
+      <p class="bios-note">We work alongside you, not above you. If something in a session isn't for you, you say so and we move — that's the whole agreement.</p>
+    </div>
+
+    <!-- ── Participant reflections (hidden until populated) ── -->
+    <div class="reflections" id="reflections">
+      <div class="reflections-head">
+        <span class="section-label">Reflections</span>
+        <h2 class="section-heading">In their words</h2>
+      </div>
+      <div class="reflections-grid" id="reflectionsGrid"></div>
+    </div>
+
+    <!-- ── Practical visitor info & FAQ ── -->
+    <div class="visitor" id="visitor-info">
+      <div class="visitor-head">
+        <span class="section-label">Before you come</span>
+        <h2 class="section-heading">Practical details</h2>
+      </div>
+
+      <div class="visitor-grid">
+        <div class="visitor-card">
+          <h3 class="visitor-title">Getting here</h3>
+          <p class="visitor-text">Kumbalgama South, inland between Weligama and Ahangama — about 20 minutes from either on a motorbike. We send an exact map pin with your booking confirmation.</p>
+        </div>
+        <div class="visitor-card">
+          <h3 class="visitor-title">Parking</h3>
+          <p class="visitor-text">Free motorbike and tuk-tuk parking on site, just inside the gate. Tell your driver Kumbalgama South and send them the pin.</p>
+        </div>
+        <div class="visitor-card">
+          <h3 class="visitor-title">What to bring</h3>
+          <p class="visitor-text">Comfortable clothes you can lie down in, a water bottle, and a sarong or mat. For land days: closed shoes. We have spare mats if you don't.</p>
+        </div>
+        <div class="visitor-card">
+          <h3 class="visitor-title">Arrival</h3>
+          <p class="visitor-text">Come 10 minutes early. Sessions start on time and we'd rather you weren't rushing in.</p>
+        </div>
+      </div>
+
+      <div class="faq">
+        <p class="accord-heading">Common questions</p>
+        <div class="accordion" role="list">
+          <div class="acc-item open">
+            <button class="acc-trigger" aria-expanded="true">
+              <span class="acc-num">01</span>
+              <span class="acc-title">I've never done breathwork or somatic work. Is this for me?</span>
+              <span class="acc-icon" aria-hidden="true">−</span>
+            </button>
+            <div class="acc-body" role="region">
+              Yes — most people in the room are new. Nothing is demonstrated in front of the group, and you can stop, sit out or leave at any point without explaining yourself.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">02</span>
+              <span class="acc-title">What if I can't afford the full price?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-body" role="region">
+              Most sessions are sliding scale, and the land and community days are free. If money is the only thing in the way, write to us — we'll find a way, including a skill exchange.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">03</span>
+              <span class="acc-title">Do I need to book, or can I just turn up?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-body" role="region">
+              Free community sessions and land days: turn up. Workshops and breathwork containers: please book, as places are limited and we close the circle once it starts.
+            </div>
+          </div>
+          <div class="acc-item">
+            <button class="acc-trigger" aria-expanded="false">
+              <span class="acc-num">04</span>
+              <span class="acc-title">Is there anything I shouldn't come with?</span>
+              <span class="acc-icon" aria-hidden="true">+</span>
+            </button>
+            <div class="acc-body" role="region">
+              Breathwork isn't advisable during pregnancy, or with epilepsy, uncontrolled high blood pressure, recent surgery, or a heart condition. Flag anything on the intake form and we'll talk it through before you pay.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -111,96 +320,151 @@
     </div>
   </div>
 
-  <!-- Roadmap / Phases -->
-  <div class="about-phases">
+  <!-- ════════════════════════════════════════════════════════
+       ACTIVE COMMUNITY PROJECTS
+       Replaces the old phased Roadmap section. Also absorbs the
+       former standalone "Get involved as a volunteer" section.
+  ═════════════════════════════════════════════════════════ -->
+  <div class="about-projects" id="projects">
     <div class="container">
-      <div class="phases-head">
-        <span class="section-label">The roadmap</span>
-        <h2 class="section-heading">A phased model,<br>already in motion</h2>
+
+      <div class="proj-head">
+        <span class="section-label">What's happening</span>
+        <h2 class="section-heading">Active projects<br>&amp; co-creation</h2>
+        <p class="proj-desc">Project Trinity is a living regenerative sanctuary and community hub in Kumbalgama. Here is what we are actively building, tending, and co-creating on the land right now — and how you can jump in, trade skills, or learn alongside us.</p>
       </div>
 
-      <div class="phase-tabs" role="tablist" aria-label="Project phases">
-        <button class="phase-tab active" role="tab" aria-selected="true"  aria-controls="phase-1" data-phase="1">
-          <span class="phase-tab-period">Phase 1 · Apr–Jun 2026</span>
-          <span class="phase-tab-name">Foundation</span>
-        </button>
-        <button class="phase-tab" role="tab" aria-selected="false" aria-controls="phase-2" data-phase="2">
-          <span class="phase-tab-period">Phase 2 · Jul–Aug 2026</span>
-          <span class="phase-tab-name">The Off-Season Build</span>
-        </button>
-        <button class="phase-tab" role="tab" aria-selected="false" aria-controls="phase-3" data-phase="3">
-          <span class="phase-tab-period">Phase 3 · Sept–Oct 2026</span>
-          <span class="phase-tab-name">Scaling the model</span>
-        </button>
-        <button class="phase-tab" role="tab" aria-selected="false" aria-controls="phase-4" data-phase="4">
-          <span class="phase-tab-period">Phase 4 · Nov 2026–Apr 2027</span>
-          <span class="phase-tab-name">On-season launch</span>
-        </button>
+      <div class="proj-grid">
+
+        <article class="proj-card">
+          <span class="proj-num">01</span>
+          <h3 class="proj-title">Regenerative Land &amp; Food Forest</h3>
+          <ul class="proj-bullets">
+            <li>Clearing and levelling the back area with a 3-stream resource sorting station (reusable materials, scrap, waste)</li>
+            <li>Raised garden beds built from reclaimed tree logs</li>
+            <li>Native Sri Lankan trees along the back wall and living perimeter boundaries</li>
+            <li>Weekly 2–3 hour Men's Garden Workdays</li>
+          </ul>
+        </article>
+
+        <article class="proj-card">
+          <span class="proj-num">02</span>
+          <h3 class="proj-title">Closed-Loop Eco-Builds &amp; Water Systems</h3>
+          <ul class="proj-bullets">
+            <li>Converting a 200L steel drum into a biochar kiln</li>
+            <li>A 3-stage compost plus kitchen and sewage biogas digesters</li>
+            <li>A 4–5 barrel greywater filtration system, and an upgrade to the main water tank</li>
+            <li>Finishing the Project Phoenix cob pizza oven</li>
+            <li>Cozy garden chill areas and a front north-end roof connection</li>
+          </ul>
+        </article>
+
+        <article class="proj-card">
+          <span class="proj-num">03</span>
+          <h3 class="proj-title">Sanctuary House Glow-Up &amp; Creative DIY</h3>
+          <ul class="proj-bullets">
+            <li>Elevated wooden high beds to open up yoga and movement space</li>
+            <li>Custom surf racks and an enclosed under-table kitchen cupboard</li>
+            <li>Reclaimed tile mosaics in the kitchen</li>
+            <li>Painting rooms and upgrading to warm lighting</li>
+            <li>Clear panels in the wooden window doors for natural daylight</li>
+          </ul>
+        </article>
+
+        <article class="proj-card">
+          <span class="proj-num">04</span>
+          <h3 class="proj-title">Media, Design &amp; Virtual Skill-Exchange</h3>
+          <ul class="proj-bullets">
+            <li>Garden photography and short vertical reels (welding, soil work, pizza oven)</li>
+            <li>Workshop promo videos</li>
+            <li>Flyer and Consent Wheel design</li>
+            <li>Researching Sri Lankan government grants for native reforestation and regenerative systems</li>
+          </ul>
+        </article>
+
       </div>
 
-      <div id="phase-1" class="phase-panel active" role="tabpanel">
-        <div class="phase-left">
-          <span class="phase-period">Phase 1 · Apr–Jun 2026</span>
-          <h3 class="phase-title">Foundation</h3>
-          <p class="phase-status">The roots go down first</p>
-          <p class="phase-desc">Weekly Sinhala and English classes, breathwork sessions, theatre improv workshops, and community fire gatherings are running. Reclaimed wood furniture has been built on-site, and boundary land is being regenerated through Project Phoenix.</p>
+      <!-- ── Get involved (merged in from the old volunteer section) ── -->
+      <div class="involve">
+        <div class="involve-head">
+          <span class="section-label">Jump in</span>
+          <h2 class="section-heading">Get involved</h2>
+          <p class="involve-sub">You don't need money to make a difference. Want to offer a skill exchange or join a build sprint? Here's where hands are most needed.</p>
         </div>
-        <ul class="phase-bullets">
-          <li>Weekly Sinhala &amp; English classes</li>
-          <li>Breathwork sessions</li>
-          <li>Theatre improv workshops</li>
-          <li>Community fire gatherings</li>
-        </ul>
+
+        <div>
+          <p class="accord-heading">Where we need hands</p>
+          <div class="accordion" role="list">
+            <div class="acc-item open">
+              <button class="acc-trigger" aria-expanded="true">
+                <span class="acc-num">01</span>
+                <span class="acc-title">Engineering &amp; fabrication</span>
+                <span class="acc-icon" aria-hidden="true">−</span>
+              </button>
+              <div class="acc-body" role="region">
+                Build and refine plastic recycling machines, biogas systems, the biochar kiln, and reclaimed-material structures.
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                <span class="acc-num">02</span>
+                <span class="acc-title">Land &amp; ecology</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-body" role="region">
+                Work with soil biology, plant food forests, and design water and greywater management systems.
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                <span class="acc-num">03</span>
+                <span class="acc-title">Media &amp; operations</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-body" role="region">
+                Document the build through photo and video, maintain project blueprints, and support community gatherings.
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-trigger" aria-expanded="false">
+                <span class="acc-num">04</span>
+                <span class="acc-title">Virtual skill-exchange</span>
+                <span class="acc-icon" aria-hidden="true">+</span>
+              </button>
+              <div class="acc-body" role="region">
+                Can't get here? Design, web work, grant research, translation and editing all move the project forward from anywhere.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="visa-box">
+          <h3 class="visa-heading">Visa options</h3>
+          <div class="visa-row">
+            <span class="visa-name">Tourist visa</span>
+            <span class="visa-dur">30–180 days</span>
+            <span class="visa-note"></span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-name">Digital nomad visa</span>
+            <span class="visa-dur">1 year</span>
+            <span class="visa-note">Requires proof of $2,000/month remote income.</span>
+          </div>
+          <div class="visa-row">
+            <span class="visa-name">Volunteer residence permit</span>
+            <span class="visa-dur">1 year+</span>
+            <span class="visa-note">Requires a formal invitation from Trinity Holistic Wellness PVT LTD, arranged before arrival.</span>
+          </div>
+          <div class="visa-cta">
+            <a href="#contact" class="btn btn-dark">Tell us what calls to you</a>
+          </div>
+        </div>
       </div>
 
-      <div id="phase-2" class="phase-panel" role="tabpanel">
-        <div class="phase-left">
-          <span class="phase-period">Phase 2 · Jul–Aug 2026</span>
-          <h3 class="phase-title">The Off-Season Build</h3>
-          <p class="phase-status">The monsoon season becomes our build window</p>
-          <p class="phase-desc">We're laying the infrastructure that powers everything else: a pilot plastics workshop, composting bays, an outdoor fabrication roof, and first on-site biogas experiments.</p>
-        </div>
-        <ul class="phase-bullets">
-          <li>Plastic workshops</li>
-          <li>Composting bays</li>
-          <li>Outdoor fabrication roof</li>
-          <li>Biogas experiments</li>
-        </ul>
-      </div>
-
-      <div id="phase-3" class="phase-panel" role="tabpanel">
-        <div class="phase-left">
-          <span class="phase-period">Phase 3 · Sept–Oct 2026</span>
-          <h3 class="phase-title">Scaling the model</h3>
-          <p class="phase-status">Pilot systems become full production</p>
-          <p class="phase-desc">We open a dedicated waste-to-resource facility, install an underground biogas digester, and complete an integrated water collection and filtration system. We also expand the school with a large-scale classroom for local children and a dedicated workshop space.</p>
-        </div>
-        <ul class="phase-bullets">
-          <li>Waste-to-resource facility</li>
-          <li>Underground biogas digester</li>
-          <li>Water collection &amp; filtration</li>
-          <li>Large-scale classroom for local children</li>
-          <li>Dedicated workshop space</li>
-        </ul>
-      </div>
-
-      <div id="phase-4" class="phase-panel" role="tabpanel">
-        <div class="phase-left">
-          <span class="phase-period">Phase 4 · Nov 2026–Apr 2027</span>
-          <h3 class="phase-title">On-season launch</h3>
-          <p class="phase-status">The sanctuary opens</p>
-          <p class="phase-desc">The workshop becomes a communal fusion kitchen and co-working hub. Commercial waste processing begins — generating sustainable income for local families.</p>
-        </div>
-        <ul class="phase-bullets">
-          <li>Fusion kitchen + co-working hub</li>
-          <li>Open to global community</li>
-          <li>Commercial waste processing</li>
-        </ul>
-      </div>
     </div>
   </div>
 
-  <!-- Gallery -->
+  <!-- Gallery — left as-is -->
   <div class="about-gallery">
     <div class="container">
       <div class="gallery-head">
@@ -234,6 +498,28 @@
         <span class="section-label on-dark">Membership &amp; contribution</span>
         <h2 class="section-heading on-dark">Become a member of <em>Project Trinity</em></h2>
       </div>
+
+      <!-- ── Energy exchange: the three ways in ── -->
+      <div class="exchange">
+        <p class="usage-label">The energy exchange — three ways to contribute</p>
+        <div class="exchange-grid">
+          <div class="exchange-card">
+            <h3 class="exchange-title">Financially</h3>
+            <p class="exchange-desc">A monthly membership from €7, or a one-time contribution of any size. This is what pays fair local wages and buys materials.</p>
+          </div>
+          <div class="exchange-card">
+            <h3 class="exchange-title">With your hands</h3>
+            <p class="exchange-desc">Land days, build sprints, cooking, fixing. Free to join, and it counts for as much as money does. Travelling on a budget? This is your way in.</p>
+          </div>
+          <div class="exchange-card">
+            <h3 class="exchange-title">With your skills, from anywhere</h3>
+            <p class="exchange-desc">Design, video, web work, translation, grant research. A virtual skill exchange moves the project forward without you leaving home.</p>
+          </div>
+        </div>
+        <p class="exchange-note">Nobody is turned away for not having money. If you want to be here, there is a way — <a href="#contact">tell us what you've got</a>.</p>
+      </div>
+
+      <div class="contrib-divider"></div>
 
       <div>
         <p class="usage-label">How your contribution is used</p>
@@ -314,77 +600,11 @@
         </div>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ══ VOLUNTEER ══ -->
-<section class="volunteer" id="volunteer">
-  <div class="container">
-    <div class="volunteer-inner">
-
-      <div class="vol-head">
-        <span class="section-label">Get involved</span>
-        <h2 class="section-heading">Get involved as a volunteer</h2>
-        <p class="vol-sub">You don't need money to make a difference. We welcome volunteers!</p>
-      </div>
-
-      <div>
-        <p class="accord-heading">Volunteer areas</p>
-        <div class="accordion" role="list">
-          <div class="acc-item open" data-area="engineering">
-            <button class="acc-trigger" aria-expanded="true">
-              <span class="acc-num">01</span>
-              <span class="acc-title">Engineering &amp; fabrication</span>
-              <span class="acc-icon" aria-hidden="true">−</span>
-            </button>
-            <div class="acc-body" role="region">
-              Build and refine plastic recycling machines, biogas systems, and reclaimed-material structures.
-            </div>
-          </div>
-          <div class="acc-item" data-area="ecology">
-            <button class="acc-trigger" aria-expanded="false">
-              <span class="acc-num">02</span>
-              <span class="acc-title">Land &amp; ecology</span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="acc-body" role="region">
-              Work with soil biology, plant food forests, and design water management systems.
-            </div>
-          </div>
-          <div class="acc-item" data-area="media">
-            <button class="acc-trigger" aria-expanded="false">
-              <span class="acc-num">03</span>
-              <span class="acc-title">Media &amp; operations</span>
-              <span class="acc-icon" aria-hidden="true">+</span>
-            </button>
-            <div class="acc-body" role="region">
-              Document the build through photo and video, maintain project blueprints, and support community gatherings.
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="visa-box">
-        <h3 class="visa-heading">Visa options</h3>
-        <div class="visa-row">
-          <span class="visa-name">Tourist visa</span>
-          <span class="visa-dur">30–180 days</span>
-          <span class="visa-note"></span>
-        </div>
-        <div class="visa-row">
-          <span class="visa-name">Digital nomad visa</span>
-          <span class="visa-dur">1 year</span>
-          <span class="visa-note">Requires proof of $2,000/month remote income.</span>
-        </div>
-        <div class="visa-row">
-          <span class="visa-name">Volunteer residence permit</span>
-          <span class="visa-dur">1 year+</span>
-          <span class="visa-note">Requires a formal invitation from Trinity Holistic Wellness PVT LTD, arranged before arrival.</span>
-        </div>
-        <div class="visa-cta">
-          <a href="#contact" class="btn btn-dark" id="vol-cta">I want to volunteer</a>
-        </div>
+      <!-- ── Digital products ── -->
+      <div class="product-block">
+        <div class="contrib-divider"></div>
+        <p class="usage-label">From the practice</p>
+        <div class="product-grid" id="productGrid"></div>
       </div>
 
     </div>
@@ -447,6 +667,21 @@
       <p class="footer-copy">© 2026</p>
     </div>
 
+    <!-- ── Newsletter / email capture ── -->
+    <div class="footer-news" id="newsletter">
+      <p class="footer-contact-label">Stay in the loop</p>
+      <p class="footer-news-text">Workbooks, new workshops and 2027 online sessions. No noise.</p>
+      <form class="footer-news-form" id="newsletterForm"
+            action="https://formspree.io/f/xrewnodv" method="POST">
+        <input type="hidden" name="message" value="Newsletter signup">
+        <label class="visually-hidden" for="nl-email">Email address</label>
+        <input id="nl-email" type="email" name="email" required
+               placeholder="you@email.com" autocomplete="email">
+        <button type="submit" class="footer-news-btn">Join</button>
+      </form>
+      <a class="footer-whatsapp" data-link="whatsapp" href="#" target="_blank" rel="noopener">Or message us on WhatsApp</a>
+    </div>
+
     <div class="footer-contact">
       <p class="footer-contact-label">Contact</p>
       <a href="mailto:trinityholisticwellness1119@gmail.com" class="footer-email">trinityholisticwellness1119@gmail.com</a>
@@ -470,118 +705,8 @@
   </div>
 </footer>
 
-<script>
-  // ── Phase tabs ──
-  // Default active tab reflects the current month against each phase's date range.
-  function getActivePhaseByDate(d) {
-    const bounds = [
-      { phase: 1, start: new Date(2026, 3, 1) },  // Apr 2026
-      { phase: 2, start: new Date(2026, 6, 1) },  // Jul 2026
-      { phase: 3, start: new Date(2026, 8, 1) },  // Sep 2026
-      { phase: 4, start: new Date(2026, 10, 1) }, // Nov 2026
-    ];
-    let active = bounds[0].phase;
-    bounds.forEach(b => { if (d >= b.start) active = b.phase; });
-    return active;
-  }
-
-  const activePhase = getActivePhaseByDate(new Date());
-  document.querySelectorAll('.phase-tab').forEach(t => {
-    const isActive = t.dataset.phase === String(activePhase);
-    t.classList.toggle('active', isActive);
-    t.setAttribute('aria-selected', isActive ? 'true' : 'false');
-  });
-  document.querySelectorAll('.phase-panel').forEach(p => {
-    p.classList.toggle('active', p.id === 'phase-' + activePhase);
-  });
-
-  document.querySelectorAll('.phase-tab').forEach(tab => {
-    tab.addEventListener('click', () => {
-      document.querySelectorAll('.phase-tab').forEach(t => {
-        t.classList.remove('active');
-        t.setAttribute('aria-selected', 'false');
-      });
-      document.querySelectorAll('.phase-panel').forEach(p => p.classList.remove('active'));
-      tab.classList.add('active');
-      tab.setAttribute('aria-selected', 'true');
-      document.getElementById('phase-' + tab.dataset.phase).classList.add('active');
-    });
-  });
-
-  // ── Accordion ──
-  const volCta = document.getElementById('vol-cta');
-  document.querySelectorAll('.acc-item').forEach(item => {
-    item.querySelector('.acc-trigger').addEventListener('click', () => {
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.acc-item').forEach(i => {
-        i.classList.remove('open');
-        i.querySelector('.acc-trigger').setAttribute('aria-expanded', 'false');
-        i.querySelector('.acc-icon').textContent = '+';
-      });
-      if (!wasOpen) {
-        item.classList.add('open');
-        item.querySelector('.acc-trigger').setAttribute('aria-expanded', 'true');
-        item.querySelector('.acc-icon').textContent = '−';
-        const area = item.dataset.area;
-        volCta.textContent = area === 'engineering' ? 'I want to volunteer' : 'Contact us';
-        volCta.href = '#contact';
-      }
-    });
-  });
-
-  // ── Navbar scroll shrink ──
-  const navWrap = document.querySelector('.nav-wrap');
-  window.addEventListener('scroll', () => {
-    navWrap.style.paddingTop = window.scrollY > 20 ? '8px' : '20px';
-  }, { passive: true });
-
-  // ── Hamburger ──
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('mobileNav');
-
-  function closeMenu() {
-    hamburger.setAttribute('aria-expanded', 'false');
-    mobileNav.classList.remove('open');
-    mobileNav.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  hamburger.addEventListener('click', () => {
-    const isOpen = hamburger.getAttribute('aria-expanded') === 'true';
-    if (isOpen) {
-      closeMenu();
-    } else {
-      hamburger.setAttribute('aria-expanded', 'true');
-      mobileNav.classList.add('open');
-      mobileNav.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-    }
-  });
-
-  mobileNav.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
-  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
-
-  // ── Active nav link on scroll ──
-  const navSections = ['about', 'contribution', 'volunteer', 'contact'];
-  const allNavLinks = document.querySelectorAll('.nav-links a, .mobile-nav-links a');
-
-  function updateActiveLink() {
-    const scrollY = window.scrollY + 120;
-    let activeId = '';
-    navSections.forEach(id => {
-      const el = document.getElementById(id);
-      if (el && el.offsetTop <= scrollY) activeId = id;
-    });
-    allNavLinks.forEach(a => {
-      a.classList.toggle('active', a.getAttribute('href') === '#' + activeId);
-    });
-  }
-
-  window.addEventListener('scroll', updateActiveLink, { passive: true });
-  updateActiveLink();
-
-
-</script>
+<script src="data/content.js"></script>
+<script src="main.js"></script>
 
 </body>
 </html>
